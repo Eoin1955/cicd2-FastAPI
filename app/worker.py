@@ -26,3 +26,6 @@ async def main():
                     # Simulate 12 seconds of processing
                     await asyncio.sleep(12)
                     print(f"Processed: {order['quantity']} x {order['product']}")
+
+if __name__ == "__main__":
+    asyncio.run(main())
