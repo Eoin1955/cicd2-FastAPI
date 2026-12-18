@@ -26,3 +26,20 @@ If Worker A loses its connection while an order is still unacknowledged, RabbitM
 
 9. What does the event loop do while an async function waits for a network operation?
 The event loop pauses the waiting task and runs other tasks that are ready. When the network operation finishes, the event loop can resume the paused task where it left off.
+
+# PART 2
+1. How does fanout differ from sharing a queue?
+Workers sharing one queue compete for each message, while each queue bound to a fanout exchange gets its own copy.
+
+2. What happens when Analytics stops?
+The Analytics Ready count increases by one per event while Notification continues processing its own copies.
+
+3. How do order.* and order.# differ?
+order.* matches exactly one word after order, while order.# matches zero or more, so only order.# matches order.created.online.
+
+4. Why can the same listener handle different queues?
+event_listener.py reads the queue name from the command line and prints each message without assuming a specific format.
+
+5. What is a poison message and why configure dead lettering?
+A poison message repeatedly fails processing, and RabbitMQ needs a configured dead-letter exchange and binding to route it to another queue for inspection
+
